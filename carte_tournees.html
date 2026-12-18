@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e44a224167c55a20f7fada9baf927180 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_e44a224167c55a20f7fada9baf927180" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e44a224167c55a20f7fada9baf927180 = L.map(
+                "map_e44a224167c55a20f7fada9baf927180",
+                {
+                    center: [32.3373, -6.3498],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2c3439dba31c84bf79934e427a3b5124 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2c3439dba31c84bf79934e427a3b5124.addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var marker_16f6cb977b7e4d6ccffd06d13de601fe = L.marker(
+                [32.3373, -6.3498],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_5b958425d9f969d87789e0355667554e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_803d2e8f4d0189542b386473669612bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5e4e6e7df7aeb6feea288474d0f9c97c = $(`<div id="html_5e4e6e7df7aeb6feea288474d0f9c97c" style="width: 100.0%; height: 100.0%;">Dépôt principal</div>`)[0];
+                popup_803d2e8f4d0189542b386473669612bd.setContent(html_5e4e6e7df7aeb6feea288474d0f9c97c);
+            
+        
+
+        marker_16f6cb977b7e4d6ccffd06d13de601fe.bindPopup(popup_803d2e8f4d0189542b386473669612bd)
+        ;
+
+        
+    
+    
+            marker_16f6cb977b7e4d6ccffd06d13de601fe.bindTooltip(
+                `<div>
+                     Dépôt
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_16f6cb977b7e4d6ccffd06d13de601fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_16f6cb977b7e4d6ccffd06d13de601fe.setIcon(icon_5b958425d9f969d87789e0355667554e);
+            
+    
+            var marker_3850008cd026c67627cdd352b6f471b3 = L.marker(
+                [32.3308561, -6.3527242],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_5dea3305e7a2d07dac5218686c044558 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19cb78646849926284860dc6620818c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96a3d21f59e18110c14dfaafa5fa4e6c = $(`<div id="html_96a3d21f59e18110c14dfaafa5fa4e6c" style="width: 100.0%; height: 100.0%;">Client : C1<br>Nom : Pharmacie Chifa صيدلية الشفاء<br>Catégorie : pharmacy<br>Demande : 11 kg</div>`)[0];
+                popup_19cb78646849926284860dc6620818c1.setContent(html_96a3d21f59e18110c14dfaafa5fa4e6c);
+            
+        
+
+        marker_3850008cd026c67627cdd352b6f471b3.bindPopup(popup_19cb78646849926284860dc6620818c1)
+        ;
+
+        
+    
+    
+            marker_3850008cd026c67627cdd352b6f471b3.bindTooltip(
+                `<div>
+                     C1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3850008cd026c67627cdd352b6f471b3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3850008cd026c67627cdd352b6f471b3.setIcon(icon_5dea3305e7a2d07dac5218686c044558);
+            
+    
+            var marker_48388e8438110c3c6e04ed99c3295f9b = L.marker(
+                [32.3369152, -6.3507989],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_f38a84b5c8f146fe0c7779803b61df7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb89e6f11e70bbeffe0f756bf08f0d53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f57f46eca805d4e3e59a0a01d34b90a3 = $(`<div id="html_f57f46eca805d4e3e59a0a01d34b90a3" style="width: 100.0%; height: 100.0%;">Client : C2<br>Nom : Pharmacie El Hansali صيدلية الحنصالي<br>Catégorie : pharmacy<br>Demande : 8 kg</div>`)[0];
+                popup_bb89e6f11e70bbeffe0f756bf08f0d53.setContent(html_f57f46eca805d4e3e59a0a01d34b90a3);
+            
+        
+
+        marker_48388e8438110c3c6e04ed99c3295f9b.bindPopup(popup_bb89e6f11e70bbeffe0f756bf08f0d53)
+        ;
+
+        
+    
+    
+            marker_48388e8438110c3c6e04ed99c3295f9b.bindTooltip(
+                `<div>
+                     C2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_48388e8438110c3c6e04ed99c3295f9b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_48388e8438110c3c6e04ed99c3295f9b.setIcon(icon_f38a84b5c8f146fe0c7779803b61df7b);
+            
+    
+            var marker_06c2ee8ead9805031a5a7277b6c4ed87 = L.marker(
+                [32.3246032, -6.3485419],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_876fa9d7e3ef6f49ce60b385325ff88d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8cb01e53ec344fe32ad101ea4f10e27f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e0f0a5fa10cb2da948eb87973154958 = $(`<div id="html_9e0f0a5fa10cb2da948eb87973154958" style="width: 100.0%; height: 100.0%;">Client : C3<br>Nom : Pharmacie Aiyad صيدلية عياد<br>Catégorie : pharmacy<br>Demande : 17 kg</div>`)[0];
+                popup_8cb01e53ec344fe32ad101ea4f10e27f.setContent(html_9e0f0a5fa10cb2da948eb87973154958);
+            
+        
+
+        marker_06c2ee8ead9805031a5a7277b6c4ed87.bindPopup(popup_8cb01e53ec344fe32ad101ea4f10e27f)
+        ;
+
+        
+    
+    
+            marker_06c2ee8ead9805031a5a7277b6c4ed87.bindTooltip(
+                `<div>
+                     C3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_06c2ee8ead9805031a5a7277b6c4ed87.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_06c2ee8ead9805031a5a7277b6c4ed87.setIcon(icon_876fa9d7e3ef6f49ce60b385325ff88d);
+            
+    
+            var marker_99ec96ca1ab44d1535519b576591d7c4 = L.marker(
+                [32.3346998, -6.3475913],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_896f1cd167b6854275b00e5c287da337 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_956a330f6b690aa82ccb5097b844b967 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d62e90306aeb1c9bc21041b0cc33c8d3 = $(`<div id="html_d62e90306aeb1c9bc21041b0cc33c8d3" style="width: 100.0%; height: 100.0%;">Client : C4<br>Nom : Pharmacie Sidi Abdelhalim صيدلية سيدي عبد الحليم<br>Catégorie : pharmacy<br>Demande : 19 kg</div>`)[0];
+                popup_956a330f6b690aa82ccb5097b844b967.setContent(html_d62e90306aeb1c9bc21041b0cc33c8d3);
+            
+        
+
+        marker_99ec96ca1ab44d1535519b576591d7c4.bindPopup(popup_956a330f6b690aa82ccb5097b844b967)
+        ;
+
+        
+    
+    
+            marker_99ec96ca1ab44d1535519b576591d7c4.bindTooltip(
+                `<div>
+                     C4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_99ec96ca1ab44d1535519b576591d7c4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_99ec96ca1ab44d1535519b576591d7c4.setIcon(icon_896f1cd167b6854275b00e5c287da337);
+            
+    
+            var marker_ad86d748168671e17d63bd7824209178 = L.marker(
+                [32.3407264, -6.3445776],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_eb40a67146267e65bab372d0f69c812d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2586fb214f2675be7395e1b56c18ab58 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_714958a07ef078a4e1ca3cdd8f9d7a9a = $(`<div id="html_714958a07ef078a4e1ca3cdd8f9d7a9a" style="width: 100.0%; height: 100.0%;">Client : C5<br>Nom : Rehab<br>Catégorie : cafe<br>Demande : 15 kg</div>`)[0];
+                popup_2586fb214f2675be7395e1b56c18ab58.setContent(html_714958a07ef078a4e1ca3cdd8f9d7a9a);
+            
+        
+
+        marker_ad86d748168671e17d63bd7824209178.bindPopup(popup_2586fb214f2675be7395e1b56c18ab58)
+        ;
+
+        
+    
+    
+            marker_ad86d748168671e17d63bd7824209178.bindTooltip(
+                `<div>
+                     C5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ad86d748168671e17d63bd7824209178.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ad86d748168671e17d63bd7824209178.setIcon(icon_eb40a67146267e65bab372d0f69c812d);
+            
+    
+            var marker_5ba02294e109684e4e0b5f879443d240 = L.marker(
+                [32.3354118, -6.3662729],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_292741fb2737b4fb405ff573757da4cd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2a31e45a3d6eabf24de6aece9b6e32b5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6220728003fc1109e95ac4282cd0d2b5 = $(`<div id="html_6220728003fc1109e95ac4282cd0d2b5" style="width: 100.0%; height: 100.0%;">Client : C6<br>Nom : Café Charm Cheikh<br>Catégorie : cafe<br>Demande : 12 kg</div>`)[0];
+                popup_2a31e45a3d6eabf24de6aece9b6e32b5.setContent(html_6220728003fc1109e95ac4282cd0d2b5);
+            
+        
+
+        marker_5ba02294e109684e4e0b5f879443d240.bindPopup(popup_2a31e45a3d6eabf24de6aece9b6e32b5)
+        ;
+
+        
+    
+    
+            marker_5ba02294e109684e4e0b5f879443d240.bindTooltip(
+                `<div>
+                     C6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5ba02294e109684e4e0b5f879443d240.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5ba02294e109684e4e0b5f879443d240.setIcon(icon_292741fb2737b4fb405ff573757da4cd);
+            
+    
+            var marker_f89e8009af11b85bb113f6bcc18dd56d = L.marker(
+                [32.3332992, -6.3629169],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_84e5e8871eb64548da0c416c1393d77c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2182e4bc68af28450b98c6cde215246 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63345f829a24f75205cd23210fb434cb = $(`<div id="html_63345f829a24f75205cd23210fb434cb" style="width: 100.0%; height: 100.0%;">Client : C7<br>Nom : Café ESPANOLE<br>Catégorie : cafe<br>Demande : 17 kg</div>`)[0];
+                popup_d2182e4bc68af28450b98c6cde215246.setContent(html_63345f829a24f75205cd23210fb434cb);
+            
+        
+
+        marker_f89e8009af11b85bb113f6bcc18dd56d.bindPopup(popup_d2182e4bc68af28450b98c6cde215246)
+        ;
+
+        
+    
+    
+            marker_f89e8009af11b85bb113f6bcc18dd56d.bindTooltip(
+                `<div>
+                     C7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f89e8009af11b85bb113f6bcc18dd56d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f89e8009af11b85bb113f6bcc18dd56d.setIcon(icon_84e5e8871eb64548da0c416c1393d77c);
+            
+    
+            var marker_5f622e9d916beb07f129de1140eb7e00 = L.marker(
+                [32.3381011, -6.3667609],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_9366e5e54691f16e3975ee4ec3e18f6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7e7a308dba0043e1c9b11184b403379b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5d4e1c89ffd8e966442f104e2ae09fb = $(`<div id="html_a5d4e1c89ffd8e966442f104e2ae09fb" style="width: 100.0%; height: 100.0%;">Client : C8<br>Nom : Café Brichia<br>Catégorie : cafe<br>Demande : 9 kg</div>`)[0];
+                popup_7e7a308dba0043e1c9b11184b403379b.setContent(html_a5d4e1c89ffd8e966442f104e2ae09fb);
+            
+        
+
+        marker_5f622e9d916beb07f129de1140eb7e00.bindPopup(popup_7e7a308dba0043e1c9b11184b403379b)
+        ;
+
+        
+    
+    
+            marker_5f622e9d916beb07f129de1140eb7e00.bindTooltip(
+                `<div>
+                     C8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5f622e9d916beb07f129de1140eb7e00.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5f622e9d916beb07f129de1140eb7e00.setIcon(icon_9366e5e54691f16e3975ee4ec3e18f6a);
+            
+    
+            var marker_a9a65ede193fb13451550cb4635fc2ec = L.marker(
+                [32.3347921, -6.3627543],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_da6823338a772aaf0dfae07f8c0c8c94 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_059dba8a8405e01b27bfddb721597b8c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee84c532ecab0a05fd5910fcca9d7636 = $(`<div id="html_ee84c532ecab0a05fd5910fcca9d7636" style="width: 100.0%; height: 100.0%;">Client : C9<br>Nom : Snack ITRAN<br>Catégorie : fast_food<br>Demande : 11 kg</div>`)[0];
+                popup_059dba8a8405e01b27bfddb721597b8c.setContent(html_ee84c532ecab0a05fd5910fcca9d7636);
+            
+        
+
+        marker_a9a65ede193fb13451550cb4635fc2ec.bindPopup(popup_059dba8a8405e01b27bfddb721597b8c)
+        ;
+
+        
+    
+    
+            marker_a9a65ede193fb13451550cb4635fc2ec.bindTooltip(
+                `<div>
+                     C9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a9a65ede193fb13451550cb4635fc2ec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a9a65ede193fb13451550cb4635fc2ec.setIcon(icon_da6823338a772aaf0dfae07f8c0c8c94);
+            
+    
+            var marker_8186a3802762d4b3a810b05ff1f3bb87 = L.marker(
+                [32.3335037, -6.3624686],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_5473568270b4d35a2bd273610dbeb2c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc4578979a6bea1d3874a514fd31e762 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f95b6f1ebbd34c03c0d72e3031d7c2b8 = $(`<div id="html_f95b6f1ebbd34c03c0d72e3031d7c2b8" style="width: 100.0%; height: 100.0%;">Client : C10<br>Nom : Snack MouLay<br>Catégorie : fast_food<br>Demande : 14 kg</div>`)[0];
+                popup_fc4578979a6bea1d3874a514fd31e762.setContent(html_f95b6f1ebbd34c03c0d72e3031d7c2b8);
+            
+        
+
+        marker_8186a3802762d4b3a810b05ff1f3bb87.bindPopup(popup_fc4578979a6bea1d3874a514fd31e762)
+        ;
+
+        
+    
+    
+            marker_8186a3802762d4b3a810b05ff1f3bb87.bindTooltip(
+                `<div>
+                     C10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8186a3802762d4b3a810b05ff1f3bb87.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8186a3802762d4b3a810b05ff1f3bb87.setIcon(icon_5473568270b4d35a2bd273610dbeb2c3);
+            
+    
+            var marker_0641430761e10cd7893fe22cffe3ea86 = L.marker(
+                [32.3344419, -6.362765],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_a5242bdc6011c13c1432a33c0936625f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ad18e247961a408f925555d7a118a030 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03773a3918bb0c54f747575d3a65b5ef = $(`<div id="html_03773a3918bb0c54f747575d3a65b5ef" style="width: 100.0%; height: 100.0%;">Client : C11<br>Nom : Snack TAMAZIRT<br>Catégorie : fast_food<br>Demande : 7 kg</div>`)[0];
+                popup_ad18e247961a408f925555d7a118a030.setContent(html_03773a3918bb0c54f747575d3a65b5ef);
+            
+        
+
+        marker_0641430761e10cd7893fe22cffe3ea86.bindPopup(popup_ad18e247961a408f925555d7a118a030)
+        ;
+
+        
+    
+    
+            marker_0641430761e10cd7893fe22cffe3ea86.bindTooltip(
+                `<div>
+                     C11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0641430761e10cd7893fe22cffe3ea86.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0641430761e10cd7893fe22cffe3ea86.setIcon(icon_a5242bdc6011c13c1432a33c0936625f);
+            
+    
+            var marker_bbf786dbee9f322493343856432f3da9 = L.marker(
+                [32.3348056, -6.3607895],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_a782b3f6557a4e86ca62cbd62f21206a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2de639a56b56ff5be81a47ee4e84c60d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e0f2fb7eb1d9f0c21d484e0b19fcd91 = $(`<div id="html_6e0f2fb7eb1d9f0c21d484e0b19fcd91" style="width: 100.0%; height: 100.0%;">Client : C12<br>Nom : Casa Solde<br>Catégorie : clothes<br>Demande : 11 kg</div>`)[0];
+                popup_2de639a56b56ff5be81a47ee4e84c60d.setContent(html_6e0f2fb7eb1d9f0c21d484e0b19fcd91);
+            
+        
+
+        marker_bbf786dbee9f322493343856432f3da9.bindPopup(popup_2de639a56b56ff5be81a47ee4e84c60d)
+        ;
+
+        
+    
+    
+            marker_bbf786dbee9f322493343856432f3da9.bindTooltip(
+                `<div>
+                     C12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bbf786dbee9f322493343856432f3da9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bbf786dbee9f322493343856432f3da9.setIcon(icon_a782b3f6557a4e86ca62cbd62f21206a);
+            
+    
+            var marker_daae90ec478987b145d4d3b0085eb723 = L.marker(
+                [32.3341938, -6.3625531],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_29c40f865d4577128d11aca287c24798 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_07c2ca7b5a6a012c196081155a490ae7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_78ca02b7809e929992583c58b1ba8c60 = $(`<div id="html_78ca02b7809e929992583c58b1ba8c60" style="width: 100.0%; height: 100.0%;">Client : C13<br>Nom : BIRNARD<br>Catégorie : clothes<br>Demande : 15 kg</div>`)[0];
+                popup_07c2ca7b5a6a012c196081155a490ae7.setContent(html_78ca02b7809e929992583c58b1ba8c60);
+            
+        
+
+        marker_daae90ec478987b145d4d3b0085eb723.bindPopup(popup_07c2ca7b5a6a012c196081155a490ae7)
+        ;
+
+        
+    
+    
+            marker_daae90ec478987b145d4d3b0085eb723.bindTooltip(
+                `<div>
+                     C13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_daae90ec478987b145d4d3b0085eb723.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_daae90ec478987b145d4d3b0085eb723.setIcon(icon_29c40f865d4577128d11aca287c24798);
+            
+    
+            var marker_93278750888c7dc537e76503efeb8e52 = L.marker(
+                [32.3220267, -6.3801172],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_c05943f50e256cce1e0ed24035a8b54d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de98e3870d5fdd0a79cf13f15ca830c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e0ffc46c8cdf3774be0aa48da29a541 = $(`<div id="html_1e0ffc46c8cdf3774be0aa48da29a541" style="width: 100.0%; height: 100.0%;">Client : C14<br>Nom : Ouzoud<br>Catégorie : hotel<br>Demande : 15 kg</div>`)[0];
+                popup_de98e3870d5fdd0a79cf13f15ca830c8.setContent(html_1e0ffc46c8cdf3774be0aa48da29a541);
+            
+        
+
+        marker_93278750888c7dc537e76503efeb8e52.bindPopup(popup_de98e3870d5fdd0a79cf13f15ca830c8)
+        ;
+
+        
+    
+    
+            marker_93278750888c7dc537e76503efeb8e52.bindTooltip(
+                `<div>
+                     C14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_93278750888c7dc537e76503efeb8e52.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_93278750888c7dc537e76503efeb8e52.setIcon(icon_c05943f50e256cce1e0ed24035a8b54d);
+            
+    
+            var marker_06091e12fca1a856db961adfc4bb177c = L.marker(
+                [32.3343178, -6.3584595],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_574e1574dd1ee3703f0d96dc06421ee1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a698abaeaa0ddfb0d4bc991fcd72d04a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03965d78a5ff6a75954f9ac67830e702 = $(`<div id="html_03965d78a5ff6a75954f9ac67830e702" style="width: 100.0%; height: 100.0%;">Client : C15<br>Nom : Hotel Gharnata<br>Catégorie : hotel<br>Demande : 12 kg</div>`)[0];
+                popup_a698abaeaa0ddfb0d4bc991fcd72d04a.setContent(html_03965d78a5ff6a75954f9ac67830e702);
+            
+        
+
+        marker_06091e12fca1a856db961adfc4bb177c.bindPopup(popup_a698abaeaa0ddfb0d4bc991fcd72d04a)
+        ;
+
+        
+    
+    
+            marker_06091e12fca1a856db961adfc4bb177c.bindTooltip(
+                `<div>
+                     C15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_06091e12fca1a856db961adfc4bb177c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_06091e12fca1a856db961adfc4bb177c.setIcon(icon_574e1574dd1ee3703f0d96dc06421ee1);
+            
+    
+            var marker_92c3f5e4d6fe1e924c80181660836956 = L.marker(
+                [32.3316932, -6.3528677],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_5055e8407608cd5aecf46f0ba9a4562c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_949868e33940cee5ca928adea5048ce8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b01785123f91113867ca2778c5c507d5 = $(`<div id="html_b01785123f91113867ca2778c5c507d5" style="width: 100.0%; height: 100.0%;">Client : C16<br>Nom : Carrefour Market<br>Catégorie : supermarket<br>Demande : 9 kg</div>`)[0];
+                popup_949868e33940cee5ca928adea5048ce8.setContent(html_b01785123f91113867ca2778c5c507d5);
+            
+        
+
+        marker_92c3f5e4d6fe1e924c80181660836956.bindPopup(popup_949868e33940cee5ca928adea5048ce8)
+        ;
+
+        
+    
+    
+            marker_92c3f5e4d6fe1e924c80181660836956.bindTooltip(
+                `<div>
+                     C16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_92c3f5e4d6fe1e924c80181660836956.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_92c3f5e4d6fe1e924c80181660836956.setIcon(icon_5055e8407608cd5aecf46f0ba9a4562c);
+            
+    
+            var marker_958fb3d3415f165769f93adc6ac21ee5 = L.marker(
+                [32.3438577, -6.3605655],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_848a9ec03182082b68bad93e5fdb8d6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_132bda003c4c5b9e5546e443c20c5a88 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a1a056ed6dd051a501934ece7c3ba93 = $(`<div id="html_6a1a056ed6dd051a501934ece7c3ba93" style="width: 100.0%; height: 100.0%;">Client : C17<br>Nom : Marjane<br>Catégorie : supermarket<br>Demande : 8 kg</div>`)[0];
+                popup_132bda003c4c5b9e5546e443c20c5a88.setContent(html_6a1a056ed6dd051a501934ece7c3ba93);
+            
+        
+
+        marker_958fb3d3415f165769f93adc6ac21ee5.bindPopup(popup_132bda003c4c5b9e5546e443c20c5a88)
+        ;
+
+        
+    
+    
+            marker_958fb3d3415f165769f93adc6ac21ee5.bindTooltip(
+                `<div>
+                     C17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_958fb3d3415f165769f93adc6ac21ee5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_958fb3d3415f165769f93adc6ac21ee5.setIcon(icon_848a9ec03182082b68bad93e5fdb8d6c);
+            
+    
+            var marker_5f3dd41bfa8428587a0e80a86214c7dd = L.marker(
+                [32.3364746, -6.3516003],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_485b85db7069788d0ac2c97e73792791 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3aad3a776ff99cd703bc22438b313448 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9104613c743cfbc6754d4de5fb801e3c = $(`<div id="html_9104613c743cfbc6754d4de5fb801e3c" style="width: 100.0%; height: 100.0%;">Client : C18<br>Nom : La Petite Maison<br>Catégorie : restaurant<br>Demande : 12 kg</div>`)[0];
+                popup_3aad3a776ff99cd703bc22438b313448.setContent(html_9104613c743cfbc6754d4de5fb801e3c);
+            
+        
+
+        marker_5f3dd41bfa8428587a0e80a86214c7dd.bindPopup(popup_3aad3a776ff99cd703bc22438b313448)
+        ;
+
+        
+    
+    
+            marker_5f3dd41bfa8428587a0e80a86214c7dd.bindTooltip(
+                `<div>
+                     C18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5f3dd41bfa8428587a0e80a86214c7dd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5f3dd41bfa8428587a0e80a86214c7dd.setIcon(icon_485b85db7069788d0ac2c97e73792791);
+            
+    
+            var marker_e4f7c5a7af0d3c57ebaab3d6e1501d59 = L.marker(
+                [32.3329357, -6.3560941],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_a619ec44694af437e60bf874b13f3bd4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61e7c7b2f4933ca5d132ecde74cb769d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_002d164418becf011a6baf80a2ec54c8 = $(`<div id="html_002d164418becf011a6baf80a2ec54c8" style="width: 100.0%; height: 100.0%;">Client : C19<br>Nom : Ain Alassal<br>Catégorie : bakery<br>Demande : 12 kg</div>`)[0];
+                popup_61e7c7b2f4933ca5d132ecde74cb769d.setContent(html_002d164418becf011a6baf80a2ec54c8);
+            
+        
+
+        marker_e4f7c5a7af0d3c57ebaab3d6e1501d59.bindPopup(popup_61e7c7b2f4933ca5d132ecde74cb769d)
+        ;
+
+        
+    
+    
+            marker_e4f7c5a7af0d3c57ebaab3d6e1501d59.bindTooltip(
+                `<div>
+                     C19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e4f7c5a7af0d3c57ebaab3d6e1501d59.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e4f7c5a7af0d3c57ebaab3d6e1501d59.setIcon(icon_a619ec44694af437e60bf874b13f3bd4);
+            
+    
+            var marker_ff42fd9c66c0fc8df6b10adf2609a214 = L.marker(
+                [32.3457299, -6.3435601],
+                {
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            var icon_36f71dd278c95bb7dbbca1fce753fd13 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_75b61c1c598b3aa30fe44c25c4d32a08 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a890c711f4e415ba4bc0aa2aae1a2d99 = $(`<div id="html_a890c711f4e415ba4bc0aa2aae1a2d99" style="width: 100.0%; height: 100.0%;">Client : C20<br>Nom : مجزرة و مشواة Boucherie<br>Catégorie : butcher<br>Demande : 7 kg</div>`)[0];
+                popup_75b61c1c598b3aa30fe44c25c4d32a08.setContent(html_a890c711f4e415ba4bc0aa2aae1a2d99);
+            
+        
+
+        marker_ff42fd9c66c0fc8df6b10adf2609a214.bindPopup(popup_75b61c1c598b3aa30fe44c25c4d32a08)
+        ;
+
+        
+    
+    
+            marker_ff42fd9c66c0fc8df6b10adf2609a214.bindTooltip(
+                `<div>
+                     C20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ff42fd9c66c0fc8df6b10adf2609a214.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ff42fd9c66c0fc8df6b10adf2609a214.setIcon(icon_36f71dd278c95bb7dbbca1fce753fd13);
+            
+    
+            var poly_line_7295a0c913638a025ac05b820e041b77 = L.polyline(
+                [[32.337344, -6.34981], [32.337362, -6.349704], [32.337432, -6.350156], [32.337454, -6.350187], [32.337467, -6.350224], [32.337471, -6.350249], [32.337461, -6.350306], [32.337443, -6.350341], [32.337455, -6.350685], [32.337475, -6.350718], [32.337508, -6.351097], [32.337486, -6.351221], [32.33748, -6.351272], [32.337474, -6.351343], [32.337465, -6.351409], [32.337452, -6.351478], [32.337416, -6.351632], [32.337199, -6.352372], [32.337154, -6.352515], [32.337056, -6.352831], [32.336895, -6.353375], [32.336867, -6.353476], [32.336742, -6.353912], [32.336701, -6.354055], [32.336608, -6.354341], [32.336414, -6.354821], [32.336199, -6.35543], [32.336146, -6.355555], [32.336125, -6.355682], [32.336082, -6.355869], [32.33609, -6.355887], [32.336095, -6.355903], [32.336096, -6.355916], [32.336096, -6.355932], [32.33609, -6.355959], [32.336076, -6.355986], [32.336061, -6.356001], [32.336044, -6.356011], [32.335801, -6.356255], [32.335763, -6.35631], [32.33573, -6.356346], [32.334991, -6.356825], [32.334903, -6.356918], [32.334805, -6.357], [32.334754, -6.357037], [32.334757, -6.357076], [32.334749, -6.357114], [32.334731, -6.357149], [32.334704, -6.357176], [32.334672, -6.357191], [32.334575, -6.357361], [32.334471, -6.357494], [32.334458, -6.357527], [32.334375, -6.35774], [32.33432, -6.357891], [32.334292, -6.357967], [32.334262, -6.358049], [32.334161, -6.358336], [32.334098, -6.358518], [32.333993, -6.35885], [32.333713, -6.359679], [32.333467, -6.360372], [32.333204, -6.36109], [32.333095, -6.361392], [32.332829, -6.362135], [32.333233, -6.362357], [32.333362, -6.362444], [32.33347, -6.36253], [32.33409, -6.363022], [32.334057, -6.363113], [32.333981, -6.363325], [32.333516, -6.362985], [32.333344, -6.362858], [32.33333, -6.362849], [32.333287, -6.362821], [32.333263, -6.362802], [32.333248, -6.362787], [32.333241, -6.362776], [32.333235, -6.362764], [32.333231, -6.362747], [32.33323, -6.362733], [32.33323, -6.362726], [32.333231, -6.362719], [32.333233, -6.36271], [32.333235, -6.3627], [32.333238, -6.36269], [32.333241, -6.362681], [32.333249, -6.362665], [32.333309, -6.36254], [32.333362, -6.362444], [32.333233, -6.362357], [32.332829, -6.362135], [32.332737, -6.362539], [32.332701, -6.362711], [32.332698, -6.362723], [32.332703, -6.362749], [32.332705, -6.362776], [32.332699, -6.362811], [32.332686, -6.362844], [32.332666, -6.362871], [32.332641, -6.362891], [32.332612, -6.362902], [32.332598, -6.362905], [32.332552, -6.363033], [32.332456, -6.363301], [32.33238, -6.363476], [32.332192, -6.363997], [32.331959, -6.364693], [32.331795, -6.365146], [32.331763, -6.365239], [32.331751, -6.365276], [32.331435, -6.366195], [32.331392, -6.366314], [32.331357, -6.366418], [32.331233, -6.366773], [32.330975, -6.367509], [32.330954, -6.367566], [32.330842, -6.36791], [32.330681, -6.368343], [32.330567, -6.368651], [32.330477, -6.368871], [32.330371, -6.369099], [32.330322, -6.369195], [32.330262, -6.369296], [32.330152, -6.36948], [32.329951, -6.369801], [32.329689, -6.370208], [32.329624, -6.370311], [32.329454, -6.370536], [32.329399, -6.370639], [32.328851, -6.371514], [32.32842, -6.372192], [32.328262, -6.372538], [32.328271, -6.372562], [32.328277, -6.3726], [32.328275, -6.372639], [32.328265, -6.372675], [32.328243, -6.372713], [32.328212, -6.372741], [32.328175, -6.372758], [32.328136, -6.37276], [32.327907, -6.373021], [32.327827, -6.373146], [32.327698, -6.373354], [32.327532, -6.373613], [32.327458, -6.37373], [32.327393, -6.373831], [32.327157, -6.374199], [32.326809, -6.374775], [32.326426, -6.375385], [32.325977, -6.376112], [32.325012, -6.377618], [32.324634, -6.378223], [32.324543, -6.378444], [32.32451, -6.378501], [32.324222, -6.379057], [32.324279, -6.379109], [32.32432, -6.379179], [32.324331, -6.37923], [32.324335, -6.379281], [32.32433, -6.379333], [32.324296, -6.379423], [32.324236, -6.379491], [32.324158, -6.379526], [32.324075, -6.379524], [32.324041, -6.379511], [32.323922, -6.379618], [32.323822, -6.379715], [32.3234, -6.38026], [32.323191, -6.38057], [32.323034, -6.380825], [32.322872, -6.381068], [32.322758, -6.38126], [32.321533, -6.383185], [32.321479, -6.383133], [32.321803, -6.38264], [32.322257, -6.381907], [32.322606, -6.381353], [32.322546, -6.381287], [32.322508, -6.381226], [32.322479, -6.381163], [32.322457, -6.381095], [32.322437, -6.381005], [32.322418, -6.380909], [32.322412, -6.380805], [32.322412, -6.380728], [32.322432, -6.380652], [32.322455, -6.380588], [32.322491, -6.380509], [32.322491, -6.380509], [32.322523, -6.380464], [32.322548, -6.380442], [32.322589, -6.380428], [32.322821, -6.380407], [32.323224, -6.380384], [32.323813, -6.37959], [32.323865, -6.379481], [32.323913, -6.37932], [32.323912, -6.37925], [32.323927, -6.379182], [32.323957, -6.379122], [32.32399, -6.379083], [32.32403, -6.379053], [32.324294, -6.378677], [32.324634, -6.378223], [32.325012, -6.377618], [32.325977, -6.376112], [32.326426, -6.375385], [32.326809, -6.374775], [32.327157, -6.374199], [32.327393, -6.373831], [32.327458, -6.37373], [32.327532, -6.373613], [32.327698, -6.373354], [32.327827, -6.373146], [32.327907, -6.373021], [32.328041, -6.372691], [32.328024, -6.372641], [32.328023, -6.372586], [32.328034, -6.372542], [32.328056, -6.372504], [32.328087, -6.372476], [32.328123, -6.37246], [32.328163, -6.372458], [32.32842, -6.372192], [32.328851, -6.371514], [32.329399, -6.370639], [32.329454, -6.370536], [32.329624, -6.370311], [32.329689, -6.370208], [32.329951, -6.369801], [32.330152, -6.36948], [32.330262, -6.369296], [32.330322, -6.369195], [32.330371, -6.369099], [32.330477, -6.368871], [32.330567, -6.368651], [32.330681, -6.368343], [32.330842, -6.36791], [32.330954, -6.367566], [32.330975, -6.367509], [32.331233, -6.366773], [32.331357, -6.366418], [32.331392, -6.366314], [32.331435, -6.366195], [32.331751, -6.366347], [32.332098, -6.36652], [32.332626, -6.366774], [32.332948, -6.366947], [32.33322, -6.367076], [32.333642, -6.366952], [32.334316, -6.366732], [32.33495, -6.36653], [32.335435, -6.366369], [32.335566, -6.366326], [32.335475, -6.365886], [32.335393, -6.365536], [32.335282, -6.36526], [32.335188, -6.364999], [32.335162, -6.364972], [32.335144, -6.364939], [32.335134, -6.364901], [32.335132, -6.364862], [32.335137, -6.364833], [32.335146, -6.364806], [32.335159, -6.364781], [32.335177, -6.36476], [32.335189, -6.36475], [32.335197, -6.364744], [32.335246, -6.364726], [32.335275, -6.364727], [32.335303, -6.364735], [32.335329, -6.364751], [32.335348, -6.36477], [32.335363, -6.364793], [32.335375, -6.364819], [32.335382, -6.364847], [32.335384, -6.364876], [32.335451, -6.364939], [32.335686, -6.365151], [32.335754, -6.365204], [32.335945, -6.365345], [32.336353, -6.36567], [32.336493, -6.365783], [32.336969, -6.366152], [32.337362, -6.366441], [32.337646, -6.366642], [32.337826, -6.36677], [32.337857, -6.366716], [32.338035, -6.366608], [32.338084, -6.366578], [32.338375, -6.366455], [32.338491, -6.366798], [32.338597, -6.367122], [32.338697, -6.367466], [32.338771, -6.367525], [32.339063, -6.367767], [32.3392, -6.367861], [32.339412, -6.368003], [32.339478, -6.368036], [32.339549, -6.368054], [32.3403, -6.36822], [32.340809, -6.368319], [32.341046, -6.368379], [32.341512, -6.368497], [32.34156, -6.368502], [32.341825, -6.368504], [32.341847, -6.368476], [32.341874, -6.368455], [32.341905, -6.368442], [32.342044, -6.368213], [32.342109, -6.36807], [32.342139, -6.368005], [32.342345, -6.367527], [32.342505, -6.36708], [32.342636, -6.36665], [32.342761, -6.366249], [32.34289, -6.365742], [32.34294, -6.3655], [32.342988, -6.365259], [32.343134, -6.364527], [32.343218, -6.364108], [32.343316, -6.36353], [32.343298, -6.363507], [32.343285, -6.36348], [32.343278, -6.36345], [32.343277, -6.363419], [32.343282, -6.363388], [32.343293, -6.363359], [32.34331, -6.363334], [32.343332, -6.363314], [32.343357, -6.363301], [32.343545, -6.362264], [32.343604, -6.361939], [32.343613, -6.36189], [32.34372, -6.361304], [32.343854, -6.360565], [32.343925, -6.360177], [32.343956, -6.359996], [32.344046, -6.359492], [32.344067, -6.359372], [32.344227, -6.35852], [32.34424, -6.358405], [32.344242, -6.358291], [32.344245, -6.358098], [32.34422, -6.358047], [32.344209, -6.35799], [32.344213, -6.357932], [32.344231, -6.357879], [32.344262, -6.357835], [32.344302, -6.357805], [32.344348, -6.357789], [32.344399, -6.357474], [32.344432, -6.357315], [32.34449, -6.356997], [32.344897, -6.35481], [32.344942, -6.354484], [32.344958, -6.35437], [32.344971, -6.354224], [32.344975, -6.354191], [32.344985, -6.354142], [32.344968, -6.354106], [32.344958, -6.354066], [32.344956, -6.354025], [32.344963, -6.353984], [32.344977, -6.353946], [32.344998, -6.353913], [32.345024, -6.353888], [32.345191, -6.353131], [32.345858, -6.349581], [32.346012, -6.348723], [32.34603, -6.348616], [32.346156, -6.347887], [32.346501, -6.34595], [32.346554, -6.345664], [32.346579, -6.345553], [32.346661, -6.345108], [32.34624, -6.344983], [32.345894, -6.344887], [32.345529, -6.344779], [32.345568, -6.344573], [32.34565, -6.344131], [32.345754, -6.343566], [32.345758, -6.343545], [32.345812, -6.343135], [32.345812, -6.34306], [32.345803, -6.342991], [32.345783, -6.342891], [32.345623, -6.342459], [32.345425, -6.341985], [32.345258, -6.341543], [32.345117, -6.341154], [32.3438, -6.342038], [32.343204, -6.342409], [32.342651, -6.342739], [32.342231, -6.342997], [32.341875, -6.343222], [32.341605, -6.343387], [32.341341, -6.343567], [32.341014, -6.343789], [32.340853, -6.343905], [32.34058, -6.344191], [32.340582, -6.344234], [32.340574, -6.344275], [32.340554, -6.344313], [32.340557, -6.344621], [32.34062, -6.344952], [32.340861, -6.344857], [32.340896, -6.344813], [32.34091, -6.344764], [32.340912, -6.344723], [32.34086, -6.344528], [32.34081, -6.34434], [32.340912, -6.344723], [32.34091, -6.344764], [32.340896, -6.344813], [32.340861, -6.344857], [32.34062, -6.344952], [32.340557, -6.344621], [32.340452, -6.34436], [32.340416, -6.344347], [32.340142, -6.344587], [32.339797, -6.34508], [32.339567, -6.345465], [32.339551, -6.345491], [32.33936, -6.345811], [32.339085, -6.346298], [32.339027, -6.346381], [32.338763, -6.346828], [32.338595, -6.347194], [32.338588, -6.347231], [32.338573, -6.347264], [32.338551, -6.347291], [32.338524, -6.34731], [32.338298, -6.3476], [32.338032, -6.348059], [32.337924, -6.348203], [32.337836, -6.348378], [32.337752, -6.348521], [32.33771, -6.348599], [32.337624, -6.348753], [32.33755, -6.348858], [32.337472, -6.349122], [32.33743, -6.349283], [32.337395, -6.349452], [32.337374, -6.34957], [32.337362, -6.349704], [32.337432, -6.350156], [32.337454, -6.350187], [32.337467, -6.350224], [32.337471, -6.350249], [32.337461, -6.350306], [32.337443, -6.350341], [32.337419, -6.350366], [32.33739, -6.350382], [32.337358, -6.350388], [32.337327, -6.350383], [32.337297, -6.350366], [32.337266, -6.350331], [32.337248, -6.350285], [32.337247, -6.350235], [32.337261, -6.350188], [32.337288, -6.350151], [32.337344, -6.34981]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            poly_line_7295a0c913638a025ac05b820e041b77.bindTooltip(
+                `<div>
+                     Tournée V1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_cc8a27f478886e183380ec0e02195851 = L.polyline(
+                [[32.337344, -6.34981], [32.337362, -6.349704], [32.337374, -6.34957], [32.337395, -6.349452], [32.33743, -6.349283], [32.337472, -6.349122], [32.33755, -6.348858], [32.337624, -6.348753], [32.33771, -6.348599], [32.337752, -6.348521], [32.337836, -6.348378], [32.337924, -6.348203], [32.337538, -6.348115], [32.337249, -6.348053], [32.336993, -6.348004], [32.336844, -6.347976], [32.336272, -6.348297], [32.336275, -6.347947], [32.336278, -6.347528], [32.335591, -6.347514], [32.334775, -6.347508], [32.334752, -6.347608], [32.334663, -6.348002], [32.334633, -6.348103], [32.334551, -6.348407], [32.334497, -6.348596], [32.334486, -6.348639], [32.334359, -6.349093], [32.334325, -6.349211], [32.334345, -6.34939], [32.334326, -6.349394], [32.334271, -6.349408], [32.334232, -6.349425], [32.334039, -6.34951], [32.333917, -6.349569], [32.333804, -6.349635], [32.333617, -6.349825], [32.333394, -6.350082], [32.333336, -6.350182], [32.333101, -6.350713], [32.332868, -6.351252], [32.332749, -6.351409], [32.332645, -6.351502], [32.332394, -6.351775], [32.332358, -6.351852], [32.332345, -6.351904], [32.332335, -6.351967], [32.332329, -6.352013], [32.332318, -6.352115], [32.332339, -6.352431], [32.332338, -6.352522], [32.332349, -6.352537], [32.332356, -6.352554], [32.33236, -6.352573], [32.332359, -6.352597], [32.332352, -6.352619], [32.33234, -6.352637], [32.332332, -6.352645], [32.332234, -6.353083], [32.332171, -6.353398], [32.332129, -6.35368], [32.332105, -6.353867], [32.332095, -6.353947], [32.332077, -6.354262], [32.332051, -6.354231], [32.331996, -6.354209], [32.33192, -6.3542], [32.331811, -6.354229], [32.331756, -6.354165], [32.331704, -6.354125], [32.331542, -6.354064], [32.331134, -6.35392], [32.33104, -6.353881], [32.33101, -6.353861], [32.330999, -6.353824], [32.331005, -6.353784], [32.331384, -6.352715], [32.331441, -6.352554], [32.331483, -6.352468], [32.331564, -6.352356], [32.331274, -6.35227], [32.33122, -6.352265], [32.331144, -6.352297], [32.331139, -6.35236], [32.331133, -6.352419], [32.330968, -6.352793], [32.330875, -6.353004], [32.330771, -6.35293], [32.330724, -6.352887], [32.330656, -6.352812], [32.330579, -6.352695], [32.330256, -6.352864], [32.329933, -6.353049], [32.328714, -6.353935], [32.328384, -6.354146], [32.328139, -6.354285], [32.328006, -6.35436], [32.327799, -6.354477], [32.327747, -6.354484], [32.327579, -6.354454], [32.327493, -6.35468], [32.327437, -6.354805], [32.327325, -6.355042], [32.327275, -6.355146], [32.326137, -6.354499], [32.32605, -6.354437], [32.325942, -6.354337], [32.32591, -6.354291], [32.325872, -6.354217], [32.325841, -6.354126], [32.325788, -6.354024], [32.325751, -6.353961], [32.325702, -6.353916], [32.325656, -6.353882], [32.325523, -6.353831], [32.325359, -6.353757], [32.325207, -6.353699], [32.325022, -6.353638], [32.324812, -6.353536], [32.324708, -6.353468], [32.324642, -6.353422], [32.324575, -6.353387], [32.324311, -6.353277], [32.324188, -6.353216], [32.323939, -6.353102], [32.32361, -6.352931], [32.323469, -6.352874], [32.32344, -6.352853], [32.32341, -6.352832], [32.323361, -6.352797], [32.32335, -6.352724], [32.32333, -6.352628], [32.323295, -6.352544], [32.323269, -6.352525], [32.323236, -6.352514], [32.323192, -6.352511], [32.323065, -6.352512], [32.32293, -6.352504], [32.322744, -6.352495], [32.322065, -6.352435], [32.322012, -6.352425], [32.321954, -6.352402], [32.321897, -6.352377], [32.321822, -6.352337], [32.321678, -6.352264], [32.32151, -6.35218], [32.321425, -6.352152], [32.321272, -6.352109], [32.321114, -6.35207], [32.320808, -6.351955], [32.320711, -6.35191], [32.320489, -6.351805], [32.320457, -6.351909], [32.320459, -6.352051], [32.320452, -6.352168], [32.320417, -6.352227], [32.32037, -6.352191], [32.320062, -6.352014], [32.320135, -6.351901], [32.320233, -6.351737], [32.320286, -6.351609], [32.320351, -6.351459], [32.320395, -6.351328], [32.320428, -6.351203], [32.320464, -6.351075], [32.320513, -6.350917], [32.320587, -6.350669], [32.320671, -6.350371], [32.320743, -6.350108], [32.320795, -6.349791], [32.320875, -6.349388], [32.320962, -6.348978], [32.320992, -6.348716], [32.320983, -6.348601], [32.320974, -6.348488], [32.320953, -6.348404], [32.320922, -6.348319], [32.320863, -6.348223], [32.320778, -6.348085], [32.320697, -6.347949], [32.320607, -6.347818], [32.320581, -6.347772], [32.320555, -6.347705], [32.320537, -6.347631], [32.320531, -6.347535], [32.320548, -6.347437], [32.320571, -6.34736], [32.3206, -6.347273], [32.320752, -6.346887], [32.320926, -6.346451], [32.321043, -6.346127], [32.321064, -6.346005], [32.321073, -6.345917], [32.321068, -6.345838], [32.321061, -6.345776], [32.321043, -6.345708], [32.320986, -6.345533], [32.320923, -6.345365], [32.320865, -6.34522], [32.320809, -6.345014], [32.320803, -6.344806], [32.3208, -6.34468], [32.320839, -6.344496], [32.320917, -6.344229], [32.32097, -6.344315], [32.320989, -6.344381], [32.320997, -6.344446], [32.320938, -6.34461], [32.320912, -6.344692], [32.320905, -6.344764], [32.320909, -6.344827], [32.320907, -6.344932], [32.320943, -6.345101], [32.32099, -6.345195], [32.321032, -6.345276], [32.321151, -6.345412], [32.321258, -6.345512], [32.321764, -6.345954], [32.322087, -6.346196], [32.322401, -6.346426], [32.32263, -6.346576], [32.32287, -6.346745], [32.323098, -6.346905], [32.323188, -6.346957], [32.323265, -6.346992], [32.323315, -6.347017], [32.323383, -6.347033], [32.323443, -6.347045], [32.323506, -6.347051], [32.323562, -6.347057], [32.32362, -6.347068], [32.323666, -6.347083], [32.323701, -6.347098], [32.323761, -6.347131], [32.323803, -6.347171], [32.323838, -6.34721], [32.323884, -6.347269], [32.323914, -6.347315], [32.323972, -6.347407], [32.32401, -6.347466], [32.324063, -6.34755], [32.324102, -6.347613], [32.32415, -6.347667], [32.324181, -6.347702], [32.324263, -6.347776], [32.324312, -6.347815], [32.324365, -6.347878], [32.324401, -6.34794], [32.324439, -6.348018], [32.324479, -6.348105], [32.324527, -6.34817], [32.32458, -6.348198], [32.324644, -6.348228], [32.324661, -6.348233], [32.324701, -6.348243], [32.324741, -6.34825], [32.324805, -6.348261], [32.324843, -6.348265], [32.324889, -6.348259], [32.324995, -6.348231], [32.325135, -6.348186], [32.325264, -6.348146], [32.325424, -6.348088], [32.325528, -6.348048], [32.325656, -6.347993], [32.325875, -6.3479], [32.325981, -6.347855], [32.326154, -6.347793], [32.326343, -6.347721], [32.326419, -6.347969], [32.3265, -6.348258], [32.32656, -6.348385], [32.326623, -6.348462], [32.326691, -6.348517], [32.326796, -6.348585], [32.327019, -6.348718], [32.327478, -6.34899], [32.327698, -6.349109], [32.327815, -6.34917], [32.327972, -6.349277], [32.328148, -6.349438], [32.328325, -6.3496], [32.328355, -6.349627], [32.328756, -6.350029], [32.328808, -6.350101], [32.328827, -6.350136], [32.328852, -6.350179], [32.328869, -6.350172], [32.328887, -6.350173], [32.328903, -6.35018], [32.328917, -6.350195], [32.328986, -6.350178], [32.329031, -6.350161], [32.329073, -6.350155], [32.329144, -6.350157], [32.329185, -6.350161], [32.329262, -6.350171], [32.329314, -6.350182], [32.329364, -6.350209], [32.329583, -6.350358], [32.329733, -6.350484], [32.329933, -6.350658], [32.330194, -6.350957], [32.33045, -6.351244], [32.330575, -6.351336], [32.330647, -6.35139], [32.330817, -6.351495], [32.330878, -6.351533], [32.330949, -6.351563], [32.330991, -6.351568], [32.331026, -6.351566], [32.331051, -6.351556], [32.331084, -6.351536], [32.331137, -6.351494], [32.331179, -6.351466], [32.331216, -6.351465], [32.331245, -6.351476], [32.331288, -6.351511], [32.331303, -6.35156], [32.331298, -6.351619], [32.331276, -6.351737], [32.331234, -6.351859], [32.331176, -6.352077], [32.331144, -6.352297], [32.33122, -6.352265], [32.331274, -6.35227], [32.331564, -6.352356], [32.331826, -6.35244], [32.332062, -6.352512], [32.332248, -6.352523], [32.332261, -6.352513], [32.332276, -6.352505], [32.332292, -6.352502], [32.332309, -6.352504], [32.332324, -6.352511], [32.332338, -6.352522], [32.332349, -6.352537], [32.332356, -6.352554], [32.33236, -6.352573], [32.332391, -6.352603], [32.332426, -6.35265], [32.333278, -6.353206], [32.333779, -6.353511], [32.333834, -6.353518], [32.333894, -6.353527], [32.334053, -6.353562], [32.334431, -6.353684], [32.33451, -6.353638], [32.334606, -6.353577], [32.334655, -6.353553], [32.334738, -6.353517], [32.334759, -6.353405], [32.335208, -6.353516], [32.335315, -6.353549], [32.335381, -6.35355], [32.335439, -6.35353], [32.335475, -6.353511], [32.335521, -6.353475], [32.335561, -6.353443], [32.335604, -6.353422], [32.335664, -6.3534], [32.335725, -6.353392], [32.335788, -6.353416], [32.335926, -6.353462], [32.335995, -6.353298], [32.336216, -6.35254], [32.336368, -6.352025], [32.336441, -6.351798], [32.336499, -6.351611], [32.336518, -6.351551], [32.336761, -6.350849], [32.336869, -6.350737], [32.33708, -6.350516], [32.337137, -6.350478], [32.337248, -6.350285], [32.337247, -6.350235], [32.337261, -6.350188], [32.337288, -6.350151], [32.337344, -6.34981]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            poly_line_cc8a27f478886e183380ec0e02195851.bindTooltip(
+                `<div>
+                     Tournée V2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3387ec883b8d16daf7e13c9cd314dc26 = L.polyline(
+                [[32.337344, -6.34981], [32.337362, -6.349704], [32.337432, -6.350156], [32.337454, -6.350187], [32.337467, -6.350224], [32.337471, -6.350249], [32.337461, -6.350306], [32.337443, -6.350341], [32.337455, -6.350685], [32.337475, -6.350718], [32.337508, -6.351097], [32.337486, -6.351221], [32.33748, -6.351272], [32.337474, -6.351343], [32.337465, -6.351409], [32.337452, -6.351478], [32.337416, -6.351632], [32.337199, -6.352372], [32.337154, -6.352515], [32.337056, -6.352831], [32.336895, -6.353375], [32.336867, -6.353476], [32.336742, -6.353912], [32.336701, -6.354055], [32.336608, -6.354341], [32.336414, -6.354821], [32.336199, -6.35543], [32.336146, -6.355555], [32.336125, -6.355682], [32.336082, -6.355869], [32.33609, -6.355887], [32.336095, -6.355903], [32.336096, -6.355916], [32.336096, -6.355932], [32.33609, -6.355959], [32.336076, -6.355986], [32.336061, -6.356001], [32.336044, -6.356011], [32.335801, -6.356255], [32.335763, -6.35631], [32.33573, -6.356346], [32.334991, -6.356825], [32.334903, -6.356918], [32.334805, -6.357], [32.334754, -6.357037], [32.334757, -6.357076], [32.334749, -6.357114], [32.334731, -6.357149], [32.334704, -6.357176], [32.334672, -6.357191], [32.334575, -6.357361], [32.334471, -6.357494], [32.334458, -6.357527], [32.334375, -6.35774], [32.33432, -6.357891], [32.334292, -6.357967], [32.334262, -6.358049], [32.334161, -6.358336], [32.334334, -6.358408], [32.334383, -6.358428], [32.334621, -6.359202], [32.334801, -6.359991], [32.334856, -6.360541], [32.334923, -6.360725], [32.334948, -6.360733], [32.334969, -6.36075], [32.334983, -6.360775], [32.33499, -6.360804], [32.334989, -6.360827], [32.334984, -6.360849], [32.334973, -6.360868], [32.334959, -6.360883], [32.334942, -6.360894], [32.33494, -6.361018], [32.334951, -6.361139], [32.334978, -6.361433], [32.335012, -6.361628], [32.335085, -6.36185], [32.335106, -6.36204], [32.335119, -6.362153], [32.334998, -6.362106], [32.33479, -6.362753], [32.334786, -6.362766], [32.334762, -6.362845], [32.334536, -6.362739], [32.334468, -6.362701], [32.334249, -6.362579], [32.334249, -6.362579], [32.334484, -6.361928], [32.334577, -6.361654], [32.334722, -6.361223], [32.334819, -6.360964], [32.334841, -6.360912], [32.334863, -6.360874], [32.334852, -6.360855], [32.334844, -6.36083], [32.334843, -6.360802], [32.334843, -6.360802], [32.334849, -6.360776], [32.334862, -6.360753], [32.334856, -6.360541], [32.334801, -6.359991], [32.334621, -6.359202], [32.334383, -6.358428], [32.334262, -6.358049], [32.334292, -6.357967], [32.33432, -6.357891], [32.334375, -6.35774], [32.334458, -6.357527], [32.334471, -6.357494], [32.334478, -6.357404], [32.33451, -6.357249], [32.334553, -6.357124], [32.334547, -6.3571], [32.334455, -6.357123], [32.334422, -6.357122], [32.334326, -6.357123], [32.334243, -6.357067], [32.334148, -6.356989], [32.334054, -6.35691], [32.333645, -6.356584], [32.333211, -6.356181], [32.332983, -6.356007], [32.332913, -6.355954], [32.332248, -6.356353], [32.332364, -6.356636], [32.332778, -6.356401], [32.333211, -6.356181], [32.333645, -6.356584], [32.334054, -6.35691], [32.334148, -6.356989], [32.334243, -6.357067], [32.334326, -6.357123], [32.334415, -6.357072], [32.334458, -6.357053], [32.334555, -6.357008], [32.33457, -6.356982], [32.33459, -6.356961], [32.334615, -6.356947], [32.334641, -6.35694], [32.334687, -6.356946], [32.334699, -6.356952], [32.334709, -6.356961], [32.334893, -6.356848], [32.334917, -6.356841], [32.334991, -6.356825], [32.33573, -6.356346], [32.335763, -6.35631], [32.335801, -6.356255], [32.335942, -6.355948], [32.335939, -6.355925], [32.335943, -6.355894], [32.335955, -6.355865], [32.335967, -6.355849], [32.335988, -6.355837], [32.336008, -6.35583], [32.336083, -6.355653], [32.336146, -6.355555], [32.336199, -6.35543], [32.336414, -6.354821], [32.336608, -6.354341], [32.336701, -6.354055], [32.336742, -6.353912], [32.336867, -6.353476], [32.336895, -6.353375], [32.337056, -6.352831], [32.337154, -6.352515], [32.337199, -6.352372], [32.337416, -6.351632], [32.337452, -6.351478], [32.337465, -6.351409], [32.337474, -6.351343], [32.33748, -6.351272], [32.337486, -6.351221], [32.337508, -6.351097], [32.337475, -6.350718], [32.337455, -6.350685], [32.337327, -6.350383], [32.337297, -6.350366], [32.337266, -6.350331], [32.337248, -6.350285], [32.337247, -6.350235], [32.337261, -6.350188], [32.337288, -6.350151], [32.337344, -6.34981]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+        
+    
+            poly_line_3387ec883b8d16daf7e13c9cd314dc26.bindTooltip(
+                `<div>
+                     Tournée V3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_5a2137dd3fa24241eb7a85e270c40e27_layers = {
+                base_layers : {
+                    "Esri World Street Map" : tile_layer_2c3439dba31c84bf79934e427a3b5124,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_5a2137dd3fa24241eb7a85e270c40e27 = L.control.layers(
+                layer_control_5a2137dd3fa24241eb7a85e270c40e27_layers.base_layers,
+                layer_control_5a2137dd3fa24241eb7a85e270c40e27_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_e44a224167c55a20f7fada9baf927180);
+
+        
+</script>
+</html>

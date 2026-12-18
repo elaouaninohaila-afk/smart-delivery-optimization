@@ -1,0 +1,21 @@
+﻿client_id,name,category,latitude,longitude,demand
+C1,Pharmacie Chifa صيدلية الشفاء,pharmacy,32.3308561,-6.3527242,11
+C2,Pharmacie El Hansali صيدلية الحنصالي,pharmacy,32.3369152,-6.3507989,8
+C3,Pharmacie Aiyad صيدلية عياد,pharmacy,32.3246032,-6.3485419,17
+C4,Pharmacie Sidi Abdelhalim صيدلية سيدي عبد الحليم,pharmacy,32.3346998,-6.3475913,19
+C5,Rehab,cafe,32.3407264,-6.3445776,15
+C6,Café Charm Cheikh,cafe,32.3354118,-6.3662729,12
+C7,Café ESPANOLE,cafe,32.3332992,-6.3629169,17
+C8,Café Brichia,cafe,32.3381011,-6.3667609,9
+C9,Snack ITRAN,fast_food,32.3347921,-6.3627543,11
+C10,Snack MouLay,fast_food,32.3335037,-6.3624686,14
+C11,Snack TAMAZIRT,fast_food,32.3344419,-6.362765,7
+C12,Casa Solde,clothes,32.3348056,-6.3607895,11
+C13,BIRNARD,clothes,32.3341938,-6.3625531,15
+C14,Ouzoud,hotel,32.3220267,-6.3801172,15
+C15,Hotel Gharnata,hotel,32.3343178,-6.3584595,12
+C16,Carrefour Market,supermarket,32.3316932,-6.3528677,9
+C17,Marjane,supermarket,32.3438577,-6.3605655,8
+C18,La Petite Maison,restaurant,32.3364746,-6.3516003,12
+C19,Ain Alassal,bakery,32.3329357,-6.3560941,12
+C20,مجزرة و مشواة Boucherie,butcher,32.3457299,-6.3435601,7
