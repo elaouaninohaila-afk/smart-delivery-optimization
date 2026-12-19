@@ -9,6 +9,7 @@ import folium
 import requests
 
 from config import NOMBRE_VEHICULES, CAPACITE_VEHICULE
+from page_algorithmes import afficher_page_algorithmes
 
 # =====================================================
 # 1. CONFIGURATION
@@ -308,7 +309,8 @@ with st.sidebar:
             "Performances",
             "Gestion des véhicules",
             "Gestion des clients",
-            "Cartographie"
+            "Cartographie",
+            "Algorithmes de recherche"
         ],
         label_visibility="collapsed"
     )
@@ -966,8 +968,12 @@ elif page == "Cartographie":
         "au filtre sélectionné."
     )
 
+elif page == "Algorithmes de recherche":
+
+    afficher_page_algorithmes(clients)
+
 # =====================================================
-# 14. FOOTER
+# 15. FOOTER
 # =====================================================
 
 st.divider()

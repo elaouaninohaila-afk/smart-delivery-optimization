@@ -1,142 +1,252 @@
-# 🚚 Smart Delivery – Intelligent Route Optimization
+# 🚚 Optimisation des tournées de livraison par les algorithmes de recherche
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)
+![Status](https://img.shields.io/badge/Status-Implementation%20completed-success)
 
 ## 📌 Présentation du projet
 
-**Smart Delivery** est un projet académique qui vise à optimiser les tournées de livraison à Béni Mellal en utilisant des techniques d'intelligence artificielle et d'optimisation combinatoire.
+Ce projet consiste à développer un système intelligent d'aide à l'optimisation des tournées de livraison dans la ville de **Béni Mellal**, en utilisant plusieurs algorithmes de recherche en intelligence artificielle.
 
-L'objectif est de proposer des itinéraires efficaces pour plusieurs véhicules afin de réduire les distances parcourues et de respecter les capacités de transport.
+L'objectif est de comparer différentes méthodes de recherche afin d'étudier leurs performances en matière de distance parcourue, de temps d'exécution, de mémoire utilisée et de nombre de points visités.
 
-Le projet utilise des données géographiques issues d'OpenStreetMap et des algorithmes d'optimisation pour organiser automatiquement les livraisons.
+Une application interactive développée avec **Streamlit** permet de visualiser les données, d'explorer les résultats et de comparer les algorithmes.
 
-## 🎯 Objectifs du projet
+## 🎯 Objectifs
 
-- Collecter des données géographiques réelles à partir d'OpenStreetMap.
-- Identifier différents établissements pouvant représenter des points de livraison.
-- Construire une matrice des distances et des durées routières.
-- Répartir les clients entre plusieurs véhicules.
-- Optimiser les tournées de livraison.
-- Visualiser les itinéraires sur une carte interactive.
-- Analyser les performances à travers un tableau de bord dynamique.
+- Modéliser le réseau de livraison sous forme de graphe.
+- Préparer et analyser les données géographiques des clients.
+- Calculer les distances entre les différents points.
+- Implémenter plusieurs algorithmes de recherche.
+- Comparer les performances des algorithmes.
+- Visualiser les itinéraires et les résultats dans un dashboard interactif.
+- Étudier la capacité des véhicules par rapport à la demande totale.
+
+## 🧠 Algorithmes implémentés
+
+Cinq algorithmes de recherche sont étudiés :
+
+| Algorithme | Description |
+|---|---|
+| BFS | Recherche en largeur, explore les voisins niveau par niveau. |
+| DFS | Recherche en profondeur, explore un chemin avant de revenir en arrière. |
+| Greedy Best-First Search | Choisit le prochain sommet selon l'heuristique. |
+| A* | Combine le coût parcouru et une estimation du coût restant. |
+| Dijkstra | Recherche le chemin de distance minimale dans un graphe pondéré. |
+
+Les algorithmes sont comparés selon les critères suivants :
+
+- Distance du chemin (km).
+- Temps d'exécution (ms).
+- Mémoire utilisée (Ko).
+- Nombre de points visités.
+
+## 📊 Données utilisées
+
+Le projet utilise un jeu de données de livraison associé à la ville de Béni Mellal.
+
+| Élément | Valeur |
+|---|---:|
+| Nombre de clients | 20 |
+| Nombre de véhicules | 3 |
+| Demande totale | 241 kg |
+| Capacité d'un véhicule | 100 kg |
+| Capacité totale | 300 kg |
+| Capacité restante | 59 kg |
+
+Les coordonnées géographiques des clients et du dépôt sont utilisées pour construire le graphe et calculer les distances.
+
+## 🏗️ Architecture du projet
+
+```mermaid
+flowchart TD
+    A["Données des clients"] --> B["Préparation et analyse des données"]
+    B --> C["Matrice des distances"]
+    C --> D["Construction du graphe"]
+    D --> E["Algorithmes de recherche"]
+    E --> F["Comparaison des performances"]
+    F --> G["Visualisation des résultats"]
+    G --> H["Dashboard Streamlit"]
+```
+
+## ✨ Fonctionnalités de l'application
+
+Le dashboard Streamlit contient les pages suivantes :
+
+1. **Vue générale** : présentation des indicateurs principaux du projet.
+2. **Performances** : visualisation et analyse des performances.
+3. **Gestion des véhicules** : consultation des véhicules et de leurs capacités.
+4. **Gestion des clients** : consultation des informations des clients.
+5. **Cartographie** : visualisation géographique des tournées.
+6. **Algorithmes de recherche** :
+   - Sélection d'un algorithme.
+   - Choix d'une destination.
+   - Affichage du chemin calculé.
+   - Affichage des indicateurs de performance.
+   - Comparaison des cinq algorithmes.
+   - Visualisation des résultats sous forme de graphiques.
+   - Exportation des résultats au format CSV.
 
 ## 🛠️ Technologies utilisées
 
-| Technologie | Utilisation |
-|---|---|
-| Python | Langage de programmation |
-| Pandas | Manipulation des données |
-| NumPy | Calcul numérique |
-| OpenStreetMap | Données géographiques |
-| OSRM | Calcul des distances routières |
-| OR-Tools | Optimisation des tournées |
-| Folium | Cartographie interactive |
-| Streamlit | Développement du dashboard |
-| Plotly | Visualisation des données |
-| Git & GitHub | Gestion du code source |
+- **Python** : langage principal.
+- **Pandas** : manipulation et analyse des données.
+- **NumPy** : calcul numérique.
+- **Streamlit** : développement de l'application interactive.
+- **Plotly** : création des graphiques.
+- **Folium** : visualisation cartographique.
+- **GeoJSON** : représentation des données géographiques.
+- **Git et GitHub** : gestion des versions du projet.
 
-## 🧠 Méthodologie
-
-Le projet est organisé en plusieurs étapes :
-
-### 1. Collecte des données
-Extraction des établissements de Béni Mellal à partir d'OpenStreetMap.
-
-### 2. Préparation des données
-Nettoyage, sélection des points de livraison et création du dataset des clients.
-
-### 3. Calcul des distances
-Utilisation de OSRM pour construire les matrices des distances et des durées routières.
-
-### 4. Optimisation des tournées
-Utilisation de Google OR-Tools pour résoudre un problème de tournées de véhicules avec contraintes de capacité (CVRP).
-
-### 5. Visualisation
-Affichage des itinéraires et des points de livraison sur une carte interactive avec Folium.
-
-### 6. Tableau de bord
-Création d'une interface interactive avec Streamlit pour analyser les résultats et filtrer les tournées par véhicule.
-
-## 📂 Structure du projet
+## 📁 Structure du projet
 
 ```text
-smart-delivery-optimization/
+Optimisation_Livraison/
 │
 ├── app.py
-├── config.py
+├── page_algorithmes.py
+├── recherche_algorithmes.py
+├── comparaison.py
+├── graph.py
 ├── distance_matrix.py
 ├── optimisation.py
 ├── visualisation.py
+├── analyse_resultats.py
+├── graphiques_comparaison.py
+├── config.py
+│
+├── analyse_dataset.ipynb
+├── prepare_data.ipynb
+│
+├── test_algorithmes.py
+├── test_tous_clients.py
 ├── verifier_donnees.py
 │
 ├── data/
 │   ├── clients.csv
-│   ├── etablissements.csv
+│   ├── clients.geojson
 │   ├── distance_matrix.csv
-│   └── duration_matrix.csv
+│   ├── duration_matrix.csv
+│   ├── tournees.csv
+│   ├── comparaison_algorithmes.csv
+│   ├── synthese_algorithmes.csv
+│   ├── ecarts_distance.csv
+│   ├── etablissements.csv
+│   ├── tests_tous_clients.csv
+│   └── graphiques/
 │
+├── carte_tournees.html
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation et exécution
+## ⚙️ Installation
 
 ### 1. Cloner le dépôt
 
 ```bash
 git clone https://github.com/elaouaninohaila-afk/smart-delivery-optimization.git
-```
-
-### 2. Accéder au dossier
-
-```bash
 cd smart-delivery-optimization
 ```
 
-### 3. Installer les dépendances
+### 2. Créer un environnement virtuel
+
+```bash
+python -m venv venv
+```
+
+### 3. Activer l'environnement virtuel
+
+Sous Windows PowerShell :
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 4. Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Exécuter le tableau de bord
+## 🚀 Exécution du projet
+
+Pour lancer le dashboard :
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-L'application sera accessible depuis le navigateur à l'adresse locale indiquée par Streamlit.
+L'application sera accessible à l'adresse :
 
-## 📊 Fonctionnalités du dashboard
+http://localhost:8501
 
-- Vue générale des résultats.
-- Analyse des performances des véhicules.
-- Gestion des véhicules et de leurs capacités.
-- Recherche et filtrage des clients.
-- Cartographie interactive des tournées.
-- Filtrage des itinéraires par véhicule (V1, V2, V3).
+## 🧪 Tests et validation
 
-## 📍 Zone géographique
+Plusieurs scripts permettent de vérifier le fonctionnement du projet.
 
-**Béni Mellal – Maroc**
+### Vérifier la syntaxe des fichiers Python
 
-## 📌 Hypothèses expérimentales
+```bash
+python -m py_compile app.py page_algorithmes.py recherche_algorithmes.py comparaison.py graph.py distance_matrix.py optimisation.py visualisation.py analyse_resultats.py graphiques_comparaison.py config.py test_algorithmes.py test_tous_clients.py verifier_donnees.py
+```
 
-Certaines données utilisées dans ce projet sont simulées ou définies pour les besoins de l'expérimentation :
+### Tester les algorithmes
 
-- Les demandes des clients sont générées artificiellement.
-- Les capacités des véhicules sont des hypothèses de travail.
-- Le dépôt est un point de référence provisoire.
+```bash
+python test_algorithmes.py
+```
 
-Les établissements géographiques proviennent d'OpenStreetMap et ne représentent pas nécessairement des clients réels.
+### Tester tous les clients
 
-## 👩‍💻 Projet académique
+```bash
+python test_tous_clients.py
+```
 
-**Thème :** Optimisation intelligente des tournées de livraison.
+Ce test évalue les cinq algorithmes pour les 20 destinations, soit **100 tests**.
 
-**Domaine :** Intelligence artificielle, Data Science et Recherche opérationnelle.
+### Vérifier les données et les capacités
 
-**Année :** 2026
+```bash
+python verifier_donnees.py
+```
 
----
+Les tests réalisés ont été exécutés avec succès.
 
-⭐ *Smart Delivery – Making delivery routes smarter and more efficient.*
+## 📈 Résultats et comparaison
+
+Les résultats obtenus pour la destination C10 sont présentés ci-dessous :
+
+| Algorithme | Distance (km) |
+|---|---:|
+| BFS | 1.7390 |
+| DFS | 2.5882 |
+| Greedy | 1.7103 |
+| A* | 1.7081 |
+| Dijkstra | 1.7081 |
+
+Dans cette expérience, A* et Dijkstra obtiennent la même distance minimale parmi les résultats observés. DFS produit un chemin plus long.
+
+Les résultats dépendent de la structure du graphe et des données utilisées. Les temps d'exécution et la mémoire sont également mesurés afin de compléter la comparaison.
+
+## 🔮 Perspectives d'amélioration
+
+- Utiliser des données routières réelles pour améliorer la représentation du réseau.
+- Intégrer les contraintes de circulation et les temps de trajet.
+- Améliorer l'affectation des clients aux véhicules.
+- Étudier des méthodes d'optimisation adaptées au problème de tournées de véhicules (VRP).
+- Ajouter des fonctionnalités de suivi et de mise à jour des tournées.
+
+## 👥 Équipe du projet
+
+**Étudiantes :**
+- Elaouani Nouhaila
+- Baalla Kaoutar
+- Kartitou Aya
+
+**Établissement :** École Supérieure de Technologie de Béni Mellal (EST Béni Mellal).
+
+**Sujet :** Optimisation des tournées de livraison par les algorithmes de recherche.
+
+**Année universitaire :** 2026.
